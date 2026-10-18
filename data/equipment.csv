@@ -1,0 +1,7 @@
+
+name,category,inventory_number,daily_price,total_quantity,available_quantity
+Проєктор Epson X500,Проєктори,EQ-101,500.00,5,5
+Ноутбук Lenovo ThinkPad,Ноутбуки,EQ-102,700.00,4,4
+Акустична система JBL,Аудіообладнання,EQ-103,350.00,6,6
+Фотоапарат Canon EOS,Фотоапарати,EQ-104,800.00,3,3
+Мікрофон Shure SM58,Аудіообладнання,EQ-105,200.00,10,10
