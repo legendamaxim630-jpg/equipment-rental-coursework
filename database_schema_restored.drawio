@@ -1,0 +1,31 @@
+<mxfile host="app.diagrams.net" agent="ChatGPT">
+  <diagram id="equipment-db" name="Схема бази даних">
+    <mxGraphModel dx="1520" dy="808" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="client" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#eaf3ff;strokeColor=#537ca5;fontColor=#1f2937;align=center;verticalAlign=middle;fontSize=15;spacing=12;" value="&lt;b&gt;CLIENT&lt;/b&gt;&lt;br&gt;id BIGINT PK&lt;br&gt;full_name VARCHAR(150)&lt;br&gt;phone VARCHAR(30)&lt;br&gt;email VARCHAR(150)" vertex="1">
+          <mxGeometry height="160" width="440" x="65" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="equipment" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#eaf3ff;strokeColor=#537ca5;fontColor=#1f2937;align=center;verticalAlign=middle;fontSize=15;spacing=12;" value="&lt;b&gt;EQUIPMENT&lt;/b&gt;&lt;br&gt;id BIGINT PK&lt;br&gt;name VARCHAR(150)&lt;br&gt;category VARCHAR(100)&lt;br&gt;inventory_number VARCHAR(50)&lt;br&gt;daily_price DECIMAL(10,2)&lt;br&gt;total_quantity INT&lt;br&gt;available_quantity INT" vertex="1">
+          <mxGeometry height="200" width="440" x="655" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="request" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#eef7eb;strokeColor=#608650;fontColor=#1f2937;align=center;verticalAlign=middle;fontSize=15;spacing=12;" value="&lt;b&gt;RENTAL_REQUEST&lt;/b&gt;&lt;br&gt;id BIGINT PK&lt;br&gt;client_id BIGINT FK&lt;br&gt;equipment_id BIGINT FK&lt;br&gt;start_date DATE&lt;br&gt;end_date DATE&lt;br&gt;quantity INT&lt;br&gt;status VARCHAR(30)&lt;br&gt;f1 DOUBLE&lt;br&gt;f2 DOUBLE&lt;br&gt;f3 DOUBLE&lt;br&gt;priority_index DOUBLE" vertex="1">
+          <mxGeometry height="270" width="440" x="360" y="345" as="geometry" />
+        </mxCell>
+        <mxCell id="contract" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff3e8;strokeColor=#bc8957;fontColor=#1f2937;align=center;verticalAlign=middle;fontSize=15;spacing=12;" value="&lt;b&gt;RENTAL_CONTRACT&lt;/b&gt;&lt;br&gt;id BIGINT PK&lt;br&gt;request_id BIGINT FK UNIQUE&lt;br&gt;contract_number VARCHAR(50)&lt;br&gt;contract_date DATE&lt;br&gt;total_price DECIMAL(10,2)" vertex="1">
+          <mxGeometry height="165" width="440" x="360" y="680" as="geometry" />
+        </mxCell>
+        <mxCell id="edge1" edge="1" parent="1" source="client" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#5b728f;fontSize=14;fontColor=#26364a;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.22;entryY=0;" target="request" value="1 : N">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge2" edge="1" parent="1" source="equipment" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#5b728f;fontSize=14;fontColor=#26364a;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.78;entryY=0;" target="request" value="1 : N">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge3" edge="1" parent="1" source="request" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#5b728f;fontSize=14;fontColor=#26364a;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="contract" value="1 : 0..1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
