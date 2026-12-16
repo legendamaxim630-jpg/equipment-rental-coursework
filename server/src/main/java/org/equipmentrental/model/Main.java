@@ -1,4 +1,4 @@
- package org.equipmentrental.model;
+package org.equipmentrental.model;
 
 import org.equipmentrental.config.DatabaseConnection;
 import java.sql.Connection;

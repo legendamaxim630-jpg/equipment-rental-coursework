@@ -2,7 +2,8 @@ package org.equipmentrental.model;
 
 import java.math.BigDecimal;
 
-public class Equipment {private Long id;
+public class Equipment {
+    private Long id;
     private String name;
     private String category;
     private String inventoryNumber;

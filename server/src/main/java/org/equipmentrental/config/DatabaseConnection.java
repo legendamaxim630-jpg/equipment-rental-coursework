@@ -1,4 +1,3 @@
-
 package org.equipmentrental.config;
 
 import java.sql.Connection;
@@ -19,8 +18,19 @@ public class DatabaseConnection {
     private static final String PASSWORD =
             System.getenv().getOrDefault("DB_PASSWORD", "");
 
+    static {
+        try {
+            Class.forName("com.mysql.cj.jdbc.Driver");
+        } catch (ClassNotFoundException e) {
+            throw new ExceptionInInitializerError(
+                    "Не вдалося завантажити MySQL Connector/J: " + e.getMessage()
+            );
+        }
+    }
+
     public static Connection getConnection() throws SQLException {
         return DriverManager.getConnection(URL, USER, PASSWORD);
     }
 }
+
 
