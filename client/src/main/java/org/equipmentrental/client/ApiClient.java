@@ -42,7 +42,14 @@ public class ApiClient {
 
         return send(request);
     }
+    public static String post(String endpoint) throws Exception {
+        HttpRequest request = HttpRequest.newBuilder()
+                .uri(URI.create(BASE_URL + endpoint))
+                .POST(HttpRequest.BodyPublishers.noBody())
+                .build();
 
+        return send(request);
+    }
     public static String put(String endpoint, Object data) throws Exception {
         String json = MAPPER.writeValueAsString(data);
 

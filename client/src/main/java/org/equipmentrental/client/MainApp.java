@@ -1,5 +1,3 @@
-
-
 package org.equipmentrental.client;
 
 import javafx.application.Application;
@@ -807,7 +805,9 @@ public class MainApp extends Application {
         Button addButton = new Button("Створити заявку");
         Button editButton = new Button("Редагувати");
         Button deleteButton = new Button("Видалити");
-
+        Button approveButton = new Button("Підтвердити");
+        Button issueButton = new Button("Видати");
+        Button returnButton = new Button("Повернути");
         Label status = new Label();
 
         refreshButton.setOnAction(e -> {
@@ -1033,9 +1033,80 @@ public class MainApp extends Application {
                 showMessage("Помилка", ex.getMessage());
             }
         });
+        approveButton.setOnAction(e -> {
+            RentalRequest selected = table.getSelectionModel().getSelectedItem();
 
+            if (selected == null) {
+                showMessage("Увага", "Виберіть заявку в таблиці.");
+                return;
+            }
+
+            if (!"СТВОРЕНО".equals(selected.getStatus())) {
+                showMessage("Увага", "Підтвердити можна лише створену заявку.");
+                return;
+            }
+
+            try {
+                ApiClient.post("/requests?action=approve&id=" + selected.getId());
+                refreshButton.fire();
+                showMessage("Успіх", "Заявку підтверджено.");
+            } catch (Exception ex) {
+                showMessage("Помилка", ex.getMessage());
+            }
+        });
+
+        issueButton.setOnAction(e -> {
+            RentalRequest selected = table.getSelectionModel().getSelectedItem();
+
+            if (selected == null) {
+                showMessage("Увага", "Виберіть заявку в таблиці.");
+                return;
+            }
+
+            if (!"ПІДТВЕРДЖЕНО".equals(selected.getStatus())) {
+                showMessage("Увага", "Видати можна лише підтверджену заявку.");
+                return;
+            }
+
+            try {
+                ApiClient.post("/requests?action=issue&id=" + selected.getId());
+                refreshButton.fire();
+                showMessage("Успіх", "Обладнання видано.");
+            } catch (Exception ex) {
+                showMessage("Помилка", ex.getMessage());
+            }
+        });
+
+        returnButton.setOnAction(e -> {
+            RentalRequest selected = table.getSelectionModel().getSelectedItem();
+
+            if (selected == null) {
+                showMessage("Увага", "Виберіть заявку в таблиці.");
+                return;
+            }
+
+            if (!"ВИДАНО".equals(selected.getStatus())) {
+                showMessage("Увага", "Повернути можна лише видане обладнання.");
+                return;
+            }
+
+            try {
+                ApiClient.post("/requests?action=return&id=" + selected.getId());
+                refreshButton.fire();
+                showMessage("Успіх", "Обладнання повернуто.");
+            } catch (Exception ex) {
+                showMessage("Помилка", ex.getMessage());
+            }
+        });
         HBox buttons = new HBox(
-                10, refreshButton, addButton, editButton, deleteButton
+                10,
+                refreshButton,
+                addButton,
+                editButton,
+                deleteButton,
+                approveButton,
+                issueButton,
+                returnButton
         );
 
         VBox content = new VBox(
